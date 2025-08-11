@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Revisarei.com - Correção de Redação ENEM</title>
+  <style>
+    /* Mobile-first, estética Revisarei.com */
+    :root{
+      --brand:#c94f4f;
+      --white:#ffffff;
+      --muted:rgba(255,255,255,0.9);
+      --card-bg: rgba(255,255,255,0.06);
+      --radius:12px;
+    }
+
+    *{box-sizing:border-box;font-family:Arial,system-ui,-apple-system,'Segoe UI',Roboto, 'Helvetica Neue',sans-serif}
+    html,body{height:100%}
+    body{
+      margin:0;
+      min-height:100%;
+      display:flex;
+      flex-direction:column;
+      background-color:var(--brand);
+      color:var(--white);
+      padding:18px;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    header{
+      text-align:center;
+      margin-bottom:14px;
+    }
+    header h1{
+      margin:0;
+      font-size:1.6rem;
+      letter-spacing:0.2px;
+      font-weight:700;
+    }
+
+    main.container{
+      width:100%;
+      max-width:820px;
+      margin-inline:auto;
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+      flex:1 0 auto;
+    }
+
+    .card{
+      background:var(--card-bg);
+      padding:14px;
+      border-radius:var(--radius);
+      box-shadow: 0 2px 0 rgba(0,0,0,0.06) inset;
+    }
+
+    form#correcaoForm{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+
+    .competencia{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+      padding:8px;
+      border-radius:10px;
+    }
+
+    .competencia .labelWrap{
+      flex:1 1 auto;
+      min-width:0;
+    }
+
+    .competencia label{
+      display:block;
+      font-weight:700;
+      font-size:0.95rem;
+      color:var(--white);
+      margin-bottom:4px;
+    }
+
+    .competencia .desc{
+      font-size:0.82rem;
+      color:var(--muted);
+      line-height:1.2;
+    }
+
+    .competencia .selectWrap{
+      width:120px;
+      flex:0 0 120px;
+    }
+
+    select.score{
+      width:100%;
+      padding:8px 10px;
+      border-radius:10px;
+      border:none;
+      font-size:0.95rem;
+      background:rgba(255,255,255,0.08);
+      color:var(--white);
+      -webkit-appearance:none;
+      -moz-appearance:none;
+      appearance:none;
+    }
+
+    .controls{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:6px;
+    }
+
+    button.btn{
+      border:0;
+      background:var(--white);
+      color:var(--brand);
+      padding:10px 14px;
+      border-radius:10px;
+      font-weight:700;
+      cursor:pointer;
+      min-width:120px;
+    }
+
+    button.btn.secondary{
+      background:transparent;
+      border:2px solid rgba(255,255,255,0.12);
+      color:var(--white);
+    }
+
+    .output{
+      margin-top:6px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+
+    textarea#saida{
+      width:100%;
+      min-height:150px;
+      resize:vertical;
+      padding:12px;
+      border-radius:10px;
+      border:none;
+      font-size:0.95rem;
+      background:rgba(255,255,255,0.06);
+      color:var(--white);
+    }
+
+    footer{
+      margin-top:18px;
+      color:var(--white);
+      text-align:center;
+      font-size:0.86rem;
+    }
+
+     a {
+      text-decoration: none;
+        color: inherit; 
+    }
+
+    /* Wider screens */
+    @media (min-width:720px){
+      .competencia{
+        padding:12px 16px;
+      }
+      .competencia .selectWrap{ width:160px; flex:0 0 160px; }
+      header h1{ font-size:2rem; }
+      button.btn{ min-width:140px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1><a href="index.html"> Revisarei.com </a> </h1>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <form id="correcaoForm" novalidate>
+        <!-- Competências -->
+        <div class="competencia" data-key="I">
+          <div class="labelWrap">
+            <label for="c1">Competência I</label>
+            <div class="desc">Domínio da norma padrão</div>
+          </div>
+          <div class="selectWrap">
+            <select id="c1" class="score" name="competenciaI" aria-label="Nota Competência 1"></select>
+          </div>
+        </div>
+
+        <div class="competencia" data-key="II">
+          <div class="labelWrap">
+            <label for="c2">Competência II</label>
+            <div class="desc">Compreensão da proposta e aplicação de conceitos</div>
+          </div>
+          <div class="selectWrap">
+            <select id="c2" class="score" name="competenciaII" aria-label="Nota Competência 2"></select>
+          </div>
+        </div>
+
+        <div class="competencia" data-key="III">
+          <div class="labelWrap">
+            <label for="c3">Competência III</label>
+            <div class="desc">Interpretar argumentos em defesa de um ponto de vista</div>
+          </div>
+          <div class="selectWrap">
+            <select id="c3" class="score" name="competenciaIII" aria-label="Nota Competência 3"></select>
+          </div>
+        </div>
+
+        <div class="competencia" data-key="IV">
+          <div class="labelWrap">
+            <label for="c4">Competência IV</label>
+            <div class="desc">Conhecimento dos mecanismos linguísticos</div>
+          </div>
+          <div class="selectWrap">
+            <select id="c4" class="score" name="competenciaIV" aria-label="Nota Competência 4"></select>
+          </div>
+        </div>
+
+        <div class="competencia" data-key="V">
+          <div class="labelWrap">
+            <label for="c5">Competência V</label>
+            <div class="desc">Proposta de intervenção, respeitando os direitos humanos</div>
+          </div>
+          <div class="selectWrap">
+            <select id="c5" class="score" name="competenciaV" aria-label="Nota Competência 5"></select>
+          </div>
+        </div>
+
+        <!-- Dentro do <form id="correcaoForm">, logo após a competência V -->
+<div class="totalNota card" style="text-align:center; padding:10px; font-weight:700; font-size:1rem;">
+  Nota total: <span id="notaTotal">0</span>
+</div>
+
+
+        <div class="controls">
+          <button type="button" class="btn" id="btnGerar">Gerar Texto</button>
+          <button type="button" class="btn secondary" id="btnCopiar">📋 Copiar</button>
+          <button type="button" class="btn secondary" id="btnLimpar">Limpar</button>
+        </div>
+
+        <div class="output">
+          <textarea id="saida" aria-label="Texto com as notas" readonly placeholder="As notas serão exibidas aqui após clicar em Gerar..."></textarea>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 Revisarei.com — Correção de Redação ENEM
+  </footer>
+
+  <script>
+    /**
+     * Modular JS, SRP: cada função faz uma única coisa.
+     * Object Calisthenics / organização: funções pequenas e autoexplicativas.
+     */
+
+    /* ======== Config ======== */
+    const SCORE_VALUES = [0, 40, 80, 120, 160, 200];
+
+    const COMPETENCIAS = [
+      { key: 'I', id: 'c1', title: 'Competência I', desc: 'Domínio da norma padrão' },
+      { key: 'II', id: 'c2', title: 'Competência II', desc: 'Compreensão da proposta e aplicação de conceitos' },
+      { key: 'III', id: 'c3', title: 'Competência III', desc: 'Interpretar argumentos em defesa de um ponto de vista' },
+      { key: 'IV', id: 'c4', title: 'Competência IV', desc: 'Conhecimento dos mecanismos linguísticos' },
+      { key: 'V', id: 'c5', title: 'Competência V', desc: 'Proposta de intervenção, respeitando os direitos humanos' }
+    ];
+
+    /* ======== Criação de opções ======== */
+    function criarOpcoesParaSelect(selectEl) {
+      // remove qualquer opção existente (habilita reuso)
+      selectEl.innerHTML = '';
+      SCORE_VALUES.forEach(valor => {
+        const opt = document.createElement('option');
+        opt.value = String(valor);
+        opt.textContent = String(valor);
+        // Garantir que o 0 apareça selecionado por padrão.
+        if (valor === 0) opt.selected = true;
+        selectEl.appendChild(opt);
+      });
+    }
+
+    function popularTodosSelects() {
+      COMPETENCIAS.forEach(c => {
+        const sel = document.getElementById(c.id);
+        if (sel) criarOpcoesParaSelect(sel);
+      });
+    }
+
+    /* ======== Leitura e formatação ======== */
+    function lerNotas() {
+      const resultado = {};
+      COMPETENCIAS.forEach(c => {
+        const el = document.getElementById(c.id);
+        const val = el ? parseInt(el.value, 10) : 0;
+        resultado[c.key] = isNaN(val) ? 0 : val;
+      });
+      return resultado; // ex: { I: 40, II: 120, ... }
+    }
+
+    function formatarLinha(key, titulo, valor) {
+      return `${titulo} - ${valor}`;
+    }
+
+    function montarTextoNotas(notasObj) {
+      // Produz o texto com cada competência e valor atribuído.
+      // Mantemos a ordem das competências definidas.
+      const linhas = COMPETENCIAS.map(c => {
+        const val = notasObj[c.key];
+        return formatarLinha(c.title, c.desc, val).replace(c.title, c.title); // simples, padronizado
+      });
+
+      // Ajuste do formato final solicitado:
+      // Competência I: Domínio da norma padrão -  Valor atribuido
+      // Cada linha em nova linha dupla (uma linha em branco extra para legibilidade)
+      const linhasFormatadas = COMPETENCIAS.map(c => {
+        const val = notasObj[c.key];
+        return `${c.title}: ${c.desc} - ${val}`;
+      });
+
+      return linhasFormatadas.join('\n\n');
+    }
+
+    /* ======== Ações do usuário ======== */
+    function gerarSaida() {
+      const notas = lerNotas();
+      const texto = montarTextoNotas(notas);
+      const saidaEl = document.getElementById('saida');
+      saidaEl.value = texto;
+      return texto;
+    }
+
+    async function copiarParaAreaTransferencia(texto) {
+      // Usa API moderna quando disponível
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          await navigator.clipboard.writeText(texto);
+          return true;
+        } catch (err) {
+          // fallback adiante
+        }
+      }
+      // Fallback: textarea temporário
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = texto;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    /* ======== Eventos ======== */
+    function onClickGerar() {
+      const texto = gerarSaida();
+      // pequena confirmação visual: seleciona o textarea
+      const s = document.getElementById('saida');
+      s.focus();
+      s.setSelectionRange(0, 0);
+      // Retorna texto para possíveis usos
+      return texto;
+    }
+
+    async function onClickCopiar() {
+      const saidaEl = document.getElementById('saida');
+      const texto = saidaEl.value || gerarSaida();
+      if (!texto) {
+        alert('Nenhuma nota para copiar. Clique em "Gerar Texto" primeiro.');
+        return;
+      }
+
+      const ok = await copiarParaAreaTransferencia(texto);
+      if (ok) {
+        // feedback simples — você pode trocar para um toast customizado
+        alert('Texto copiado para a área de transferência!');
+      } else {
+        alert('Não foi possível copiar automaticamente. Selecione o texto e copie manualmente.');
+      }
+    }
+
+    function onClickLimpar() {
+      // Reseta selects ao valor padrão (0) e limpa saída
+      COMPETENCIAS.forEach(c => {
+        const el = document.getElementById(c.id);
+        if (el) el.value = '0';
+      });
+      document.getElementById('saida').value = '';
+    }
+
+    /* ======== Inicialização ======== */
+    function bindEventos() {
+      document.getElementById('btnGerar').addEventListener('click', onClickGerar);
+      document.getElementById('btnCopiar').addEventListener('click', onClickCopiar);
+      document.getElementById('btnLimpar').addEventListener('click', onClickLimpar);
+      COMPETENCIAS.forEach(c => {
+  document.getElementById(c.id).addEventListener('change', atualizarNotaTotal);
+});
+
+    }
+
+    function init() {
+      popularTodosSelects();
+      bindEventos();
+      atualizarNotaTotal()
+    }
+
+    
+
+    // Inicializa quando DOM pronto
+    document.addEventListener('DOMContentLoaded', init);
+
+function calcularNotaTotal(notasObj) {
+  return Object.values(notasObj).reduce((acc, val) => acc + val, 0);
+}
+
+function atualizarNotaTotal() {
+  const notas = lerNotas();
+  document.getElementById('notaTotal').textContent = calcularNotaTotal(notas);
+}
+
+
+
+  </script>
+</body>
+</html>
